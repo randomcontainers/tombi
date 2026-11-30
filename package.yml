@@ -129,8 +129,8 @@ test:
       grep -F "\"path\":\"$1\"" "$1.jsonl" | grep -Fq "\"code\":\"$2\"" \
         || { echo "expected $2 for $1, got:" >&2; cat "$1.jsonl" "$1.err" >&2; exit 1; }
     }
-    check dup.toml duplicate-key
-    check manifest.toml type-mismatch
+    check dup.toml syntax/duplicate-key
+    check manifest.toml jsonschema/type-mismatch
     printf 'a = 1\nb = 2\n' > ok.toml
     tombi lint --offline ok.toml
   - |
@@ -145,7 +145,7 @@ test:
     status=0
     tombi lint --offline --diagnostics-format json-lines --diagnostics-file conf.jsonl conf.toml 2> conf.err || status=$?
     test "$status" = 1 || { echo "expected exit status 1, got $status" >&2; cat conf.err >&2; exit 1; }
-    grep -Fq '"code":"type-mismatch"' conf.jsonl || { echo "expected type-mismatch, got:" >&2; cat conf.jsonl conf.err >&2; exit 1; }
+    grep -Fq '"code":"jsonschema/type-mismatch"' conf.jsonl || { echo "expected jsonschema/type-mismatch, got:" >&2; cat conf.jsonl conf.err >&2; exit 1; }
   - |
     # Without arguments tombi formats the project of the tombi.toml it finds,
     # minus the files it excludes.
