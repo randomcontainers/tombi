@@ -110,9 +110,9 @@ test:
     # sorts dependencies and orders tables and inline tables by it.
     mkdir cargo
     cd cargo || exit 1
-    printf '[features]\ndefault = ["clap"]\nclap = ["clap/derive"]\n\n[dependencies]\nserde = { features = ["derive"], version = "^1.0.0" }\nclap = { version = "4.5.0" }\n' > Cargo.toml
+    printf '[dependencies]\nserde = { features = ["derive"], version = "^1.0.0" }\nclap = { version = "4.5.0" }\n\n[features]\ndefault = ["clap"]\nclap = ["clap/derive"]\n' > Cargo.toml
     tombi format --offline Cargo.toml
-    printf '[dependencies]\nclap = { version = "4.5.0" }\nserde = { version = "^1.0.0", features = ["derive"] }\n\n[features]\ndefault = ["clap"]\nclap = ["clap/derive"]\n' > want.toml
+    printf '[features]\ndefault = ["clap"]\nclap = ["clap/derive"]\n\n[dependencies]\nclap = { version = "4.5.0" }\nserde = { version = "^1.0.0", features = ["derive"] }\n' > want.toml
     cmp want.toml Cargo.toml || { echo "Cargo.toml was not formatted as expected, got:" >&2; cat Cargo.toml >&2; exit 1; }
   - |
     # lint reports TOML errors and schema violations as JSON Lines. The
