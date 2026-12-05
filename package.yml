@@ -28,7 +28,7 @@ upstream:
   tag-pattern: '^v(\d+\.\d+\.\d+)$'
   version-template: '{1}'
   versioning: semver
-  version: 1.11.3
+  version: 1.11.4
   # tombi often releases several times a week, and hotfixes follow within a
   # day or two. A release is taken once it is 48 hours old, and at most one a
   # week.
@@ -39,7 +39,7 @@ upstream:
   git:
     url: https://github.com/tombi-toml/tombi.git
     tag: v{version}
-    commit: 4904fb97fa7035b93de0ac8afc06c52054ab635e
+    commit: 3130f2817b87e66cf2e19c48946209c1623b6549
   extra-artifacts:
     # The Rust release manifest, signed with the Rust release key. The build
     # installs rustc, cargo, rust-std and rust-src from the archives it lists,
